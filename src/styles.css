@@ -30,3 +30,35 @@ html[data-theme=light]{color-scheme:light;--bg:#f8f9f4;--surface:#eef0e9;--surfa
 .hero h1 em::after{content:none}
 @media(min-width:1001px){.hero-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,310px);column-gap:70px;align-items:end}.hero-intro{grid-column:1/-1}.hero h1{grid-column:1;font-size:clamp(64px,6.3vw,88px)}.hero-bottom{grid-column:2;display:flex;flex-direction:column;align-items:flex-start;gap:25px;margin:0;border-left:1px solid var(--line);padding-left:25px}.hero-actions{align-items:start;flex-wrap:wrap;gap:18px}.hero-copy{font-size:15px;line-height:1.7}}
 @media(min-width:1001px){.hero-actions{justify-content:flex-start}}
+
+/* Grouped specialization: one parent credential with its constituent courses. */
+.cert-card.specialization{grid-column:1/-1;min-height:0;padding:28px 0 24px}
+.cert-card.specialization .cert-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px}
+.cert-card.specialization .cert-top span:last-child{color:var(--muted)}
+.cert-card.specialization h3{font-size:clamp(26px,2.7vw,38px);line-height:1.1;letter-spacing:-.04em;margin:18px 0 10px;max-width:840px}
+.cert-card.specialization>p{font-size:14px}
+.cert-courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:26px}
+.cert-course{display:grid;grid-template-columns:34px minmax(0,1fr);gap:3px 14px;align-content:start;padding:18px 28px;border-left:1px solid var(--line)}
+.cert-course:first-child{border-left:0;padding-left:0}
+.cert-course:last-child{padding-right:0}
+.cert-course-index{color:var(--accent);font:500 10px/1.7 var(--mono);letter-spacing:.04em}
+.cert-course-title{font-size:14px;line-height:1.5;font-weight:500}
+.cert-course button,.cert-course-status{grid-column:2;justify-self:start;margin-top:5px}
+.cert-course button{border:0;background:none;color:var(--text);padding:0;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:7px;min-height:30px}
+.cert-course button svg{color:var(--accent);transition:transform .2s}
+.cert-course button:hover{color:var(--accent)}
+.cert-course button:hover svg{transform:translate(2px,-2px)}
+.cert-course-status{font:400 9px/1.5 var(--mono);letter-spacing:.04em;color:var(--muted)}
+/* Certificate preview: switch between the specialization and its course certificates. */
+.modal-doc-label{display:block;font:500 10px/1.5 var(--mono);letter-spacing:.04em;color:var(--accent);margin-bottom:8px}
+.modal-docs{display:flex;flex-wrap:wrap;gap:6px 8px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.modal-docs button{border:1px solid var(--line);background:none;color:var(--muted);font-size:11px;font-weight:600;padding:8px 12px;min-height:36px;border-radius:3px;transition:border-color .2s,color .2s,background .2s}
+.modal-docs button:hover{color:var(--text);border-color:var(--muted)}
+.modal-docs button.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+@media(max-width:760px){
+ .cert-card.specialization{padding:24px 0 20px}
+ .cert-card.specialization h3{font-size:27px;margin:14px 0 8px}
+ .cert-courses{grid-template-columns:1fr}
+ .cert-course{grid-template-columns:30px minmax(0,1fr);border-left:0;padding:15px 0;border-top:1px solid var(--line)}
+ .cert-course:first-child{border-top:0;padding-top:18px}
+}
