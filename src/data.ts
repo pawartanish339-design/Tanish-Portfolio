@@ -6,9 +6,18 @@ export const projects: Project[] = [
  {number:'04',title:'Jarvis',category:'PERSONAL PROJECT',description:'A Python-based personal AI assistant project.',detail:'An exploration of building a personal assistant with Python. Source code is private.',stack:['Python','AI assistant']},
  {number:'05',title:'Portfolio Website',category:'DESIGN · DEVELOPMENT',description:'A home for my work, learning, and the ideas I want to build next.',detail:'Designed as a lightweight, accessible frontend with an emphasis on clear technical storytelling.',stack:['React','TypeScript','CSS'],github:'https://github.com/pawartanish339-design/Tanish-Portfolio'}
 ];
-export type Certificate = { title:string; issuer:string; category:'Technical'|'AI & Data'|'Other'; date?:string; asset?:string; verification?:string };
+export type CertificateCourse = { title:string; asset?:string; verification?:string };
+export type Certificate = { title:string; issuer:string; platform?:string; category:'Technical'|'AI & Data'|'Other'; date?:string; asset?:string; verification?:string; courses?:CertificateCourse[] };
 // Add an asset path (e.g. /certificates/c-programming.pdf) and optional verification URL when supplied.
+// A certificate carrying `courses` is a grouped specialization: the parent credential plus one entry
+// per constituent course. The gallery counts it once. See public/certificates/README.md for the
+// exact file names expected in the asset slots.
 export const certificates: Certificate[] = [
+ {title:'Machine Learning Specialization',issuer:'Stanford University · DeepLearning.AI',platform:'Coursera',category:'AI & Data',date:'28 December 2026',courses:[
+  {title:'Supervised Machine Learning: Regression and Classification'},
+  {title:'Advanced Learning Algorithms'},
+  {title:'Unsupervised Learning, Recommenders, Reinforcement Learning'}
+ ]},
  {title:'C Programming Course for Beginners',issuer:'ScholarHat',category:'Technical'},
  {title:'Getting Started with Generative AI',issuer:'IBM SkillsBuild',category:'AI & Data'},
  {title:'AI Literacy',issuer:'IBM SkillsBuild',category:'AI & Data'},
